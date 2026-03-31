@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "sotset.fullname" . }}-backend
+spec:
+  replicas: {{ .Values.backend.replicaCount }}
+  selector: { matchLabels: { app: sotset-backend } }
+  template:
+    metadata: { labels: { app: sotset-backend } }
+    spec:
+      containers:
+        - name: backend
+          image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
+          ports: [{ containerPort: 8000 }]
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 15 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: {{ include "sotset.fullname" . }}-backend }
+spec:
+  type: ClusterIP
+  ports: [{ port: 8000, targetPort: 8000 }]
+  selector: { app: sotset-backend }

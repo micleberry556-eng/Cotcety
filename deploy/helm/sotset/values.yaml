@@ -1,0 +1,8 @@
+global: { domain: sotset.local }
+backend: { replicaCount: 2, image: { repository: sotset/backend, tag: latest } }
+frontend: { replicaCount: 2, image: { repository: sotset/frontend, tag: latest } }
+postgresql: { auth: { database: sotset, username: sotset, password: change-me } }
+redis: { auth: { password: change-me } }
+rabbitmq: { auth: { username: sotset, password: change-me } }
+meilisearch: { masterKey: change-me }
+ingress: { enabled: true, className: nginx }

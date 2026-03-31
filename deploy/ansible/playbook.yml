@@ -1,0 +1,23 @@
+---
+- name: Deploy SotSet Social Network
+  hosts: sotset
+  become: true
+  vars:
+    sotset_domain: "{{ sotset_domain | default('sotset.local') }}"
+    sotset_install_dir: "{{ sotset_install_dir | default('/opt/sotset') }}"
+  tasks:
+    - name: Install system packages (Debian)
+      apt: { name: [curl, wget, openssl, jq, git, docker.io, docker-compose-v2], state: present, update_cache: true }
+      when: ansible_os_family == "Debian"
+    - name: Enable Docker
+      systemd: { name: docker, enabled: true, state: started }
+    - name: Create directories
+      file: { path: "{{ item }}", state: directory }
+      loop: ["{{ sotset_install_dir }}", /data/sotset/media, /data/backups, /var/log/sotset]
+    - name: Copy application files
+      synchronize: { src: "{{ playbook_dir }}/../../", dest: "{{ sotset_install_dir }}/", rsync_opts: ["--exclude=.git", "--exclude=node_modules"] }
+    - name: Build and start services
+      command: docker compose up -d --build
+      args: { chdir: "{{ sotset_install_dir }}" }
+    - name: Configure backup cron
+      cron: { name: "SotSet backup", minute: "0", hour: "3", job: "{{ sotset_install_dir }}/deploy/scripts/backup.sh >> /var/log/sotset/backup.log 2>&1" }

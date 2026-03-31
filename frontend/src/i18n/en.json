@@ -1,0 +1,48 @@
+{
+  "common": {
+    "appName": "SotSet",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search"
+  },
+  "auth": {
+    "login": "Sign In",
+    "register": "Sign Up",
+    "logout": "Sign Out",
+    "email": "Email",
+    "username": "Username",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "twoFactor": "Two-Factor Authentication"
+  },
+  "nav": {
+    "feed": "Feed",
+    "messages": "Messages",
+    "friends": "Friends",
+    "groups": "Groups",
+    "profile": "Profile",
+    "settings": "Settings",
+    "admin": "Admin Panel"
+  },
+  "feed": {
+    "newPost": "What's new?",
+    "publish": "Publish",
+    "like": "Like",
+    "comment": "Comment",
+    "share": "Share"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "moderation": "Moderation",
+    "analytics": "Analytics",
+    "totalUsers": "Total Users",
+    "activeToday": "Active Today",
+    "pendingModeration": "Pending Moderation"
+  }
+}

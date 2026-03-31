@@ -1,0 +1,4 @@
+"use client";
+import AppLayout from "@/components/layout/AppLayout";
+export default function AdminPage() { const stats = [{label:"Всего пользователей",value:"15 420",color:"text-blue-500"},{label:"Активных сегодня",value:"3 210",color:"text-green-500"},{label:"Активных за месяц",value:"12 800",color:"text-purple-500"},{label:"Всего публикаций",value:"89 500",color:"text-orange-500"},{label:"Всего групп",value:"340",color:"text-pink-500"},{label:"На модерации",value:"12",color:"text-red-500"}];
+  return (<AppLayout><h1 className="text-2xl font-bold mb-6">Админ-панель</h1><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{stats.map((s) => (<div key={s.label} className="card"><p className="text-sm text-[var(--color-text-secondary)]">{s.label}</p><p className={`text-3xl font-bold mt-1 ${s.color}`}>{s.value}</p></div>))}</div></AppLayout>); }
